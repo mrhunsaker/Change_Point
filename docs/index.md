@@ -38,3 +38,10 @@ The implementation and current instructions are in the [GitHub repository](https
 - [Algorithm and function reference](algorithm-reference.md)
 - [R source directory](https://github.com/mrhunsaker/Change_Point/tree/master/R_Code)
 - [Example datasets](https://github.com/mrhunsaker/Change_Point/tree/master/Test_Data)
+
+
+## Technical reference
+
+- [Algorithm and function reference](algorithm-reference.md)
+- [R source directory](https://github.com/mrhunsaker/Change_Point/tree/master/R_Code)
+- [Example datasets](https://github.com/mrhunsaker/Change_Point/tree/master/Test_Data)
