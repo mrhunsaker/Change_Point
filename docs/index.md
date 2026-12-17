@@ -1,47 +1,51 @@
 # Change Point Analysis in R
 
-This repository contains an R implementation of the change-point algorithm attributed in the project README to Randy Gallistel. It is intended for evaluating individual learning curves in behavioral experiments.
+This repository contains an R implementation of a change-point algorithm attributed in the project README to Randy Gallistel. It is intended for evaluating individual learning curves in behavioral experiments.
 
-## Purpose
+## Purpose and scope
 
-Change-point analysis identifies a point in an ordered sequence at which the pattern of observations changes. In an individual learning-curve context, the estimated transition can help characterize when performance begins to differ from the earlier phase. The exact statistical interpretation depends on the algorithm implementation and the assumptions of the underlying method.
+Change-point analysis identifies a location in an ordered sequence where the pattern of observations changes. For individual learning curves, an estimated transition can help characterize when performance begins to differ from an earlier segment. The statistical meaning depends on the algorithm implementation, the selected test, and the measurement process.
 
 This repository is a collection of R functions, not a Shiny application or a general-purpose time-series package.
 
 ## Load the functions
 
-The compiler is tracked at `R_Code/Compiler.r`. From the repository root, source it to load the component functions into the current R workspace.
+The compiler is tracked at `R_Code/Compiler.r`. From the repository root:
 
 ```r
-# Set the working directory to the downloaded repository folder,
-# then run the project compiler script.
 source("R_Code/Compiler.r")
 ```
 
-After sourcing the compiler, inspect the functions made available in the workspace and follow their argument conventions in the source comments and examples. This documentation does not invent function names or parameter meanings that are not specified in the repository's short README.
+The filename's capitalization matters on case-sensitive file systems. The compiler sources component functions into the current R environment.
+
+## Main analysis
+
+The principal wrapper is `cp_wrapper()`. Its inputs distinguish discrete-trial observations from successive inter-event intervals and select the test used to compare candidate segments. See the [algorithm reference](algorithm-reference.md) for the documented signature, test codes, input format, and component functions.
+
+A minimal file-based example is:
+
+```r
+cp_wrapper("my_observations.txt", isDiscrete = 1, test = 3, Crit = 1.3)
+```
+
+Use uncumulated observations in their original order. Do not pre-cumulate the input unless the function documentation explicitly requests it.
 
 ## Recommended analysis practice
 
 - Preserve the original observation order; change-point methods depend on sequence.
 - Plot the raw learning curve before interpreting an estimated transition.
-- Record the definition of each observation, phase, and session.
-- Check that the data structure and scale match the assumptions of the implementation.
-- Report the algorithm and any preprocessing decisions alongside the estimated change point.
-- Avoid treating a detected transition as proof of a causal effect without an appropriate experimental design.
+- Record how each observation, session, and phase is defined.
+- Select a test compatible with the measurement scale and its assumptions.
+- Report the selected test, threshold, preprocessing, and any exclusions.
+- Treat the result as an estimated transition, not proof of a causal effect.
 
-## Source and questions
+## Test data and troubleshooting
 
-The implementation and current instructions are in the [GitHub repository](https://github.com/mrhunsaker/Change_Point). For questions or reproducibility issues, include a small example dataset, the R version, the exact commands used, and the resulting output or error.
+The `Test_Data/` directory contains example text files. Use them to verify that the compiler loads and the wrapper executes in your R environment. For reproducibility issues, include the R version, exact source/analysis commands, a small non-sensitive example dataset, and the complete error or output.
 
-## Technical reference
-
-- [Algorithm and function reference](algorithm-reference.md)
-- [R source directory](https://github.com/mrhunsaker/Change_Point/tree/master/R_Code)
-- [Example datasets](https://github.com/mrhunsaker/Change_Point/tree/master/Test_Data)
-
-
-## Technical reference
+## Technical references
 
 - [Algorithm and function reference](algorithm-reference.md)
 - [R source directory](https://github.com/mrhunsaker/Change_Point/tree/master/R_Code)
 - [Example datasets](https://github.com/mrhunsaker/Change_Point/tree/master/Test_Data)
+- [Repository README](https://github.com/mrhunsaker/Change_Point/blob/master/README.md)
