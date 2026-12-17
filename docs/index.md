@@ -10,12 +10,12 @@ This repository is a collection of R functions, not a Shiny application or a gen
 
 ## Load the functions
 
-The original project instructions specify downloading the repository files and running `Compiler.R` to define the functions in the current R workspace.
+The compiler is tracked at `R_Code/Compiler.r`. From the repository root, source it to load the component functions into the current R workspace.
 
 ```r
 # Set the working directory to the downloaded repository folder,
 # then run the project compiler script.
-source("Compiler.R")
+source("R_Code/Compiler.r")
 ```
 
 After sourcing the compiler, inspect the functions made available in the workspace and follow their argument conventions in the source comments and examples. This documentation does not invent function names or parameter meanings that are not specified in the repository's short README.
@@ -32,3 +32,9 @@ After sourcing the compiler, inspect the functions made available in the workspa
 ## Source and questions
 
 The implementation and current instructions are in the [GitHub repository](https://github.com/mrhunsaker/Change_Point). For questions or reproducibility issues, include a small example dataset, the R version, the exact commands used, and the resulting output or error.
+
+## Technical reference
+
+- [Algorithm and function reference](algorithm-reference.md)
+- [R source directory](https://github.com/mrhunsaker/Change_Point/tree/master/R_Code)
+- [Example datasets](https://github.com/mrhunsaker/Change_Point/tree/master/Test_Data)
