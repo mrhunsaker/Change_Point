@@ -32,4 +32,4 @@ jobs:
 
       - name: Parse all tracked R source files
         run: |
-          Rscript -e 'roots <- c(  "R_Code"); files <- unlist(lapply(roots, function(root) list.files(root, pattern = "\\\\.[Rr]$", recursive = TRUE, full.names = TRUE))); files <- unique(files[file.exists(files)]); if (length(files) == 0L) stop("No R source files found"); for (file in files) parse(file = file); cat("Successfully parsed", length(files), "R source files.\\n")'
+          Rscript -e 'roots <- c(  "R_Code"); files <- unlist(lapply(roots, function(root) list.files(root, pattern = "[.][Rr]$", recursive = TRUE, full.names = TRUE))); files <- unique(files[file.exists(files)]); if (length(files) == 0L) stop("No R source files found"); for (file in files) parse(file = file); cat("Successfully parsed", length(files), "R source files.\\n")'
